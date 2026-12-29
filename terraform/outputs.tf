@@ -1,0 +1,19 @@
+output "cluster_name" {
+  description = "Name of the EKS cluster"
+  value       = module.eks.cluster_name
+}
+
+output "aws_region" {
+  description = "AWS region"
+  value       = var.aws_region
+}
+
+output "ecr_repository_url" {
+  description = "URL of the ECR repository for the app image"
+  value       = aws_ecr_repository.app.repository_url
+}
+
+output "configure_kubectl" {
+  description = "Command that connects kubectl to the cluster"
+  value       = "aws eks update-kubeconfig --region ${var.aws_region} --name ${module.eks.cluster_name}"
+}
