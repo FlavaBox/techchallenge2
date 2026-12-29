@@ -1,0 +1,10 @@
+{{ .Chart.Name }} release "{{ .Release.Name }}" is installed.
+
+The app is served through the ALB Ingress. To find the ALB address, run:
+  kubectl get ingress {{ include "hello-world.fullname" . }} -n {{ .Release.Namespace }}
+
+To see the pods and how they are spread across nodes, run:
+  kubectl get pods -n {{ .Release.Namespace }} -l app.kubernetes.io/instance={{ .Release.Name }} -o wide
+
+To see the HPA, run:
+  kubectl get hpa {{ include "hello-world.fullname" . }} -n {{ .Release.Namespace }}
