@@ -68,3 +68,27 @@ variable "jenkins_instance_type" {
   type        = string
   default     = "t3.medium"
 }
+
+variable "github_owner" {
+  description = "GitHub username or organization that owns the repository"
+  type        = string
+  default     = "FlavaBox"
+}
+
+variable "github_owner_id" {
+  description = "Numeric GitHub owner ID (used by immutable OIDC subject claims)"
+  type        = string
+  default     = "20365122"
+}
+
+variable "github_repo" {
+  description = "GitHub repository name"
+  type        = string
+  default     = "techchallenge2"
+}
+
+variable "github_repo_id" {
+  description = "Numeric GitHub repository ID (used by immutable OIDC subject claims)"
+  type        = string
+  default     = "1516250401"
+}

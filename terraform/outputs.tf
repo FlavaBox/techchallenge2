@@ -27,3 +27,8 @@ output "jenkins_url" {
   description = "Web address for the Jenkins UI"
   value       = "http://${aws_instance.jenkins.public_ip}:8080"
 }
+
+output "github_actions_role_arn" {
+  description = "IAM role ARN assumed by GitHub Actions on the gitops branch"
+  value       = aws_iam_role.github_actions_ecr.arn
+}
