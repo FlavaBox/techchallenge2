@@ -1,5 +1,5 @@
 # GitOps overrides for the hello-world chart.
 # GitHub Actions updates image.tag automatically on every push to app/** on the gitops branch.
 image:
-  repository: REPLACE_WITH_ECR_REPOSITORY_URL
+  repository: 735566955053.dkr.ecr.us-east-1.amazonaws.com/hello-world
   tag: "v1"
