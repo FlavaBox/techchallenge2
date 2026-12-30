@@ -170,3 +170,14 @@ resource "aws_instance" "jenkins" {
     Name = "${var.cluster_name}-jenkins"
   }
 }
+
+# Let Jenkins reach the EKS API. Inside the VPC the cluster endpoint
+# resolves to private IPs, which the cluster security group protects.
+resource "aws_vpc_security_group_ingress_rule" "eks_api_from_jenkins" {
+  security_group_id            = module.eks.cluster_security_group_id
+  referenced_security_group_id = aws_security_group.jenkins.id
+  from_port                    = 443
+  to_port                      = 443
+  ip_protocol                  = "tcp"
+  description                  = "Jenkins to EKS API"
+}
