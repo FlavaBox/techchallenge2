@@ -1,0 +1,14 @@
+# Lightweight Argo CD settings for a single-cluster learning environment.
+# Disables optional components (SSO/Dex, notifications, ApplicationSets) to save memory on t3.small nodes.
+dex:
+  enabled: false
+
+notifications:
+  enabled: false
+
+applicationSet:
+  replicas: 0
+
+server:
+  service:
+    type: ClusterIP
