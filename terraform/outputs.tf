@@ -17,3 +17,13 @@ output "configure_kubectl" {
   description = "Command that connects kubectl to the cluster"
   value       = "aws eks update-kubeconfig --region ${var.aws_region} --name ${module.eks.cluster_name}"
 }
+
+output "jenkins_public_ip" {
+  description = "Public IP address of the Jenkins EC2 server"
+  value       = aws_instance.jenkins.public_ip
+}
+
+output "jenkins_url" {
+  description = "Web address for the Jenkins UI"
+  value       = "http://${aws_instance.jenkins.public_ip}:8080"
+}

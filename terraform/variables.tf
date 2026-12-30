@@ -51,3 +51,20 @@ variable "ecr_repository_name" {
   type        = string
   default     = "hello-world"
 }
+
+variable "my_ip_cidr" {
+  description = "Your public IP in CIDR form (x.x.x.x/32) allowed to reach SSH and Jenkins"
+  type        = string
+}
+
+variable "jenkins_key_name" {
+  description = "Existing EC2 key pair name in AWS for SSH access to Jenkins"
+  type        = string
+  default     = "1PU"
+}
+
+variable "jenkins_instance_type" {
+  description = "EC2 instance type for the Jenkins server"
+  type        = string
+  default     = "t3.medium"
+}
